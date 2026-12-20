@@ -1,8 +1,9 @@
-*.out
 *.dSYM/
 .DS_Store
-
-# Ignore extensionless compiled binaries in chapter folders
-ch*/**/*
-!ch*/**/
-!ch*/**/*.*
+*
+!*/
+!*.c
+!*.h
+!*.md
+!Makefile
+!.gitignore
