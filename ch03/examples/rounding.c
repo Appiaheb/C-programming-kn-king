@@ -2,10 +2,10 @@
 
 int main(void)
 {
-    float x = 3.7f;
-    int i; 
+    float x = 839.21f;
+    int y = 40;
     
-    i = x;
-    printf("Total: %f\n", i);
+
+    printf("Total: %f %5d\n", x, y);
     return 0;
 }
