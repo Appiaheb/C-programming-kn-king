@@ -114,3 +114,37 @@ gcc -Wall -Wextra -Wpedantic -std=c17 -g file.c -o file && ./file
 - Why `%f` is a `double` in warnings, and promotion rules (Ch 7, 9).
 - Casts like `(int) x` (Ch 7).
 - Relational and logical operators (Ch 5).
+
+
+## Chapter 4 exercises: notes
+
+### Exercise 2: is `(-i)/j` equal to `-(i/j)` for positive `i` and `j`?
+- Yes in C99. `/` truncates toward zero, so the fraction is dropped either way and only the sign differs.
+- The result is negative when `i >= j`, and zero otherwise (`int` has no negative zero). Checked with `i = 3, j = 5` (`0 0`) and `i = 7, j = 2` (`-3 -3`).
+- In C89 the rounding direction wasn't guaranteed for negative operands, so the two could differ.
+
+### Exercises 3 and 4: `/` with 8 and 5
+| Expression | C89 | C99 |
+|---|---|---|
+| `8 / 5` | 1 | 1 |
+| `-8 / 5` | -1 or -2 | -1 |
+| `8 / -5` | -1 or -2 | -1 |
+| `-8 / -5` | 1 or 2 | 1 |
+
+- C89 is fixed only when **both operands are positive**. If either is negative, `/` may round either way. The trigger is the operands' signs, not the sign of the answer (watch out for `-8 / -5`).
+
+### Exercises 5 and 6: `%` with 8 and 5
+| Expression | C89 | C99 |
+|---|---|---|
+| `8 % 5` | 3 | 3 |
+| `-8 % 5` | 2 or -3 | -3 |
+| `8 % -5` | 3 or -2 | 3 |
+| `-8 % -5` | -3 or 2 | -3 |
+
+- Method: take each possible quotient and solve `(a / b) * b + r = a` for `r`.
+- C99 keeps one candidate from each set: `%` takes the sign of the **left** operand.
+
+### Lessons
+- `-std=c89` changes which rules the compiler checks, not how the CPU divides. My machine truncates toward zero even in C89 mode, so running the code can't show "all possible values". Those answers come from reasoning.
+- Implementation-defined behavior is chosen by the platform, so one machine's output doesn't prove what the standard allows.
+- In C89 files, use `/* */` comments, because `//` isn't part of C89.
