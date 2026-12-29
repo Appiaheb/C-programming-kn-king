@@ -1,4 +1,4 @@
-# Day 1 Study Notes — Tooling, LLDB & K. N. King Ch. 5 (Sections 5.1–5.2)
+# Study Notes — Tooling, LLDB & K. N. King Ch. 5 (Sections 5.1–5.2)
 **Date:** Saturday, Dec 26, 2026 | **Focus:** LLDB, CLI/Git Workflow, Logical Expressions & `if` Statements
 
 ---
