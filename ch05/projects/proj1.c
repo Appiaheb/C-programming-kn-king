@@ -1,3 +1,6 @@
+//this is a simple program to find the total digits there are in a number
+//it is assumed that the max digits a number could have was 4
+
 #include<stdio.h>
 int main(void)
 {
