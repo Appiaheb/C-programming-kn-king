@@ -7,6 +7,12 @@ int main(void)
     int number;
     printf("Enter a number: ");
     scanf("%d", &number);
+
+    if(number <0 || number >9999)
+    {
+    printf("Error: number must be two digits (10-99).\n");
+    return 0;
+    }
     if (0 <= number && number <= 9)
         printf("The number %d has 1 digit\n", number);
     else if(number <= 99)
