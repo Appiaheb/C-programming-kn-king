@@ -1,0 +1,43 @@
+Chapter 6: Loops (In Progress)
+
+Study Date: Thursday, December 31, 2026 (Day 4)
+Scope Covered: Sections 6.1–6.3 (pp. 99–109, through for Statements in C99)
+
+Concepts Covered
+
+• 6.1 The while Statement: Entry-controlled loops, compound loop bodies ({ }), side effects in controlling/body expressions, and infinite loops (while (1)).
+• 6.2 The do Statement: Exit-controlled loops guaranteed to execute at least once, mandatory trailing semicolon, and defensive curly braces.
+• 6.3 The for Statement (Part 1): expr1; expr2; expr3 execution cycle, standard n-iteration counting idioms, omitted header expressions (for (;;)), and C99/C17 loop-header variable declarations and block scope.
+
+High-Yield Takeaways & C Traps
+
+• Truthiness & Loop Invariants: Any nonzero value (positive or negative) keeps a loop running; 0 terminates it. When a loop exits normally, its controlling expression is guaranteed to be false (0).
+• Prefix vs. Postfix Inside Loop Bodies vs. for Headers:
+	• Inside a loop body/condition, i-- vs. --i shifts printed ranges by 1 (e.g., printing 3..1 vs. 2..0).
+	• In expr3 of a for header (i++ vs. ++i), the expression's value is discarded and only its side effect runs, so both behave identically.
+• do vs. while Equivalence: Moving while (expr) from the bottom of a do loop to the top is not equivalent when expr starts false (0). Exact conversion requires executing the loop body once before the while loop (as proven by numdigits.c for input 0).
+• Priming Reads & Uninitialized Variables: Entry-controlled sentinel loops (sum.c) require a priming scanf before the while header so the first test never reads an uninitialized variable (undefined behavior).
+• Classic for-Loop Traps:
+	• Writing i == n instead of i < n fails immediately whenever i != n, because expr2 specifies when to continue, not when to stop.
+	• Mixing 0-based indexing with <= (for (i = 0; i <= n; i++)) causes an off-by-one error (n + 1 iterations, exiting with i == n + 1).
+	• Updating the counter both in expr3 and inside the loop body causes double-stepping (or infinite loops when combined with integer division, as in Exercise 8).
+• C99/C17 for-Header Scope: Variables declared in expr1 (for (int i = 0; ...)) are scoped strictly to the loop, shadow any outer variable of the same name without modifying it, and must all share a single type.
+• Defensive Braces & Trailing Newlines: Always wrap do bodies in { } so while (expr); isn't misread as a new while loop, and ensure source files end with a trailing newline (\n) to satisfy -Wpedantic/-Werror.
+
+Book Examples Typed & Tested
+
+• square.c — Prints a right-aligned table of squares using a while loop (%10d%10d).
+• sum.c — Sums a sentinel-terminated (0) series of integers using a priming scanf read.
+• numdigits.c — Counts the digits of a nonnegative integer using a do loop so 0 reports 1 digit.
+
+Exercises Completed
+
+• Section 6.1: Exercise 1
+• Section 6.2: Exercise 2
+• Section 6.3: Exercises 4, 5, 6, 7, 8, 9 (Exercise 3 deferred until Section 6.3 Comma Operator on p. 110)
+
+Build & Verification
+
+All C source files compiled cleanly with strict C17 flags:
+bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror <file>.c -o <file>
