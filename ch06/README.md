@@ -52,7 +52,7 @@ Exercises Completed
 Next Up: Selected Programming Projects (Moderate & Hard)
 
 • Moderate: Projects 2 (Euclid's GCD), 3 (Fraction reduction), 7 (square3.c refactor), 8 (One-month calendar)
-• Harder: Projects 9 (n-month loan balance), 10 (Earliest date sentinel loop), 11 (Series approximation of \(e\)), 12 (\(\epsilon \)-convergence approximation of \(e\))
+• Harder: Projects 9 (n-month loan balance), 10 (Earliest date sentinel loop), 11 (Series approximation of e), 12 (Epsilon-convergence approximation of e)
 
 Build & Verification
 
